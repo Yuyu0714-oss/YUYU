@@ -1,5 +1,8 @@
 streamlit
-torch
-torchvision
-Pillow
 numpy
+pillow
+joblib
+scikit-learn
+scikit-image
+scipy
+pandas
