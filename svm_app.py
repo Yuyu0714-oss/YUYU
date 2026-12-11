@@ -10,7 +10,7 @@ from skimage.feature import hog
 from skimage.color import rgb2hsv, rgb2gray
 
 BASE = Path(__file__).resolve().parent
-OUTPUT = BASE / "svm_evaluation_output"
+OUTPUT = BASE
 
 st.set_page_config(
     page_title="SVM Plant Disease Detection",
@@ -19,12 +19,16 @@ st.set_page_config(
 
 @st.cache_resource
 def load_model():
-    model = joblib.load(
-        OUTPUT / "svm_model.joblib"
-    )
-    classes = np.load(
-        OUTPUT / "classes.npy"
-    )
+    model_path = OUTPUT / "svm_model.joblib"
+
+    with open(model_path, "wb") as f:
+        for i in range(6):
+            part = OUTPUT / f"model_part_{i:02d}"
+            f.write(part.read_bytes())
+
+    model = joblib.load(model_path)
+    classes = np.load(OUTPUT / "classes.npy")
+
     return model, classes
 
 model, classes = load_model()
